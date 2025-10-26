@@ -36,6 +36,9 @@
             openFileToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
             aboutToolStripMenuItem = new ToolStripMenuItem();
+            toolsToolStripMenuItem = new ToolStripMenuItem();
+            sizeToolStripMenuItem = new ToolStripMenuItem();
+            colorToolStripMenuItem = new ToolStripMenuItem();
             saveFileDialog1 = new SaveFileDialog();
             openFileDialog1 = new OpenFileDialog();
             splitContainer1 = new SplitContainer();
@@ -47,10 +50,8 @@
             CircleButton = new Button();
             RectangleButton = new Button();
             EraseButton = new Button();
-            domainUpDown1 = new DomainUpDown();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
-            splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
@@ -59,7 +60,7 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, helpToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, helpToolStripMenuItem, toolsToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 28);
@@ -110,6 +111,28 @@
             aboutToolStripMenuItem.Text = "About";
             aboutToolStripMenuItem.Click += aboutToolStripMenuItem_Click;
             // 
+            // toolsToolStripMenuItem
+            // 
+            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { sizeToolStripMenuItem, colorToolStripMenuItem });
+            toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
+            toolsToolStripMenuItem.Size = new Size(58, 24);
+            toolsToolStripMenuItem.Text = "Tools";
+            toolsToolStripMenuItem.Click += toolsToolStripMenuItem_Click;
+            // 
+            // sizeToolStripMenuItem
+            // 
+            sizeToolStripMenuItem.Name = "sizeToolStripMenuItem";
+            sizeToolStripMenuItem.Size = new Size(137, 26);
+            sizeToolStripMenuItem.Text = "Size...";
+            sizeToolStripMenuItem.Click += sizeToolStripMenuItem_Click;
+            // 
+            // colorToolStripMenuItem
+            // 
+            colorToolStripMenuItem.Name = "colorToolStripMenuItem";
+            colorToolStripMenuItem.Size = new Size(137, 26);
+            colorToolStripMenuItem.Text = "Color...";
+            colorToolStripMenuItem.Click += colorToolStripMenuItem_Click;
+            // 
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
@@ -122,8 +145,12 @@
             // 
             // splitContainer1.Panel1
             // 
-            splitContainer1.Panel1.Controls.Add(domainUpDown1);
             splitContainer1.Panel1.Paint += splitContainer1_Panel1_Paint;
+            splitContainer1.Panel1.MouseDown += splitContainer1_Panel1_MouseDown;
+            splitContainer1.Panel1.MouseEnter += splitContainer1_Panel1_MouseEnter;
+            splitContainer1.Panel1.MouseLeave += splitContainer1_Panel1_MouseLeave;
+            splitContainer1.Panel1.MouseMove += splitContainer1_Panel1_MouseMove;
+            splitContainer1.Panel1.MouseUp += splitContainer1_Panel1_MouseUp;
             // 
             // splitContainer1.Panel2
             // 
@@ -225,14 +252,6 @@
             EraseButton.UseVisualStyleBackColor = true;
             EraseButton.Click += EraseButton_Click;
             // 
-            // domainUpDown1
-            // 
-            domainUpDown1.Location = new Point(452, 98);
-            domainUpDown1.Name = "domainUpDown1";
-            domainUpDown1.Size = new Size(150, 27);
-            domainUpDown1.TabIndex = 0;
-            domainUpDown1.Text = "domainUpDown1";
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -248,7 +267,6 @@
             Paint += Form1_Paint;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
-            splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
@@ -277,6 +295,8 @@
         private Button CircleButton;
         private Button RectangleButton;
         private Button EraseButton;
-        private DomainUpDown domainUpDown1;
+        private ToolStripMenuItem toolsToolStripMenuItem;
+        private ToolStripMenuItem sizeToolStripMenuItem;
+        private ToolStripMenuItem colorToolStripMenuItem;
     }
 }
